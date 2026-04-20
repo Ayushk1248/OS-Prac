@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OS Lab Study Guide – SE Sem IV</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, serif; background: #f5f4ef; color: #1a1a18; line-height: 1.75; font-size: 15px; }
+  header { background: #1a1a18; color: #f5f4ef; padding: 28px 40px; }
+  header h1 { font-size: 22px; font-weight: 700; letter-spacing: 0.5px; }
+  header p { font-size: 13px; color: #aaa; margin-top: 4px; }
+  .toc { background: #fff; margin: 24px auto; max-width: 900px; border-radius: 10px; padding: 20px 28px; border: 1px solid #ddd; }
+  .toc h2 { font-size: 14px; color: #555; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+  .toc a { display: block; color: #2c5f8a; font-size: 14px; padding: 3px 0; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .important-box { background: #fffbe6; border-left: 4px solid #e6b800; border-radius: 6px; padding: 14px 18px; margin: 24px auto; max-width: 900px; font-size: 14px; }
+  .important-box h3 { font-size: 15px; color: #7a5c00; margin-bottom: 8px; }
+  .important-box ul { padding-left: 20px; }
+  .important-box li { margin: 4px 0; }
+  .section { max-width: 900px; margin: 0 auto 32px; padding: 0 20px; }
+  .module-header { background: #1a1a18; color: #f5f4ef; border-radius: 8px 8px 0 0; padding: 12px 20px; font-size: 16px; font-weight: 700; margin-top: 32px; }
+  .q-card { background: #fff; border: 1px solid #ddd; border-radius: 0 0 8px 8px; margin-bottom: 28px; overflow: hidden; }
+  .q-title { background: #2c5f8a; color: #fff; padding: 12px 20px; font-size: 14px; font-weight: 700; }
+  .q-num { font-size: 11px; background: rgba(255,255,255,0.2); border-radius: 3px; padding: 2px 7px; margin-right: 8px; }
+  .tabs { display: flex; border-bottom: 1px solid #ddd; }
+  .tab { padding: 10px 20px; font-size: 13px; cursor: pointer; color: #555; border-bottom: 2px solid transparent; background: #fafafa; }
+  .tab.active { color: #2c5f8a; border-bottom-color: #2c5f8a; background: #fff; font-weight: 700; }
+  .tab-content { display: none; padding: 20px; }
+  .tab-content.active { display: block; }
+  h3.ans-head { font-size: 14px; color: #2c5f8a; margin: 14px 0 6px; }
+  p, li { color: #2a2a28; }
+  ul, ol { padding-left: 22px; margin: 6px 0; }
+  li { margin: 4px 0; }
+  .mark-badge { display: inline-block; background: #e8f0fb; color: #1a4a7a; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin-bottom: 8px; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+  th { background: #2c5f8a; color: #fff; padding: 8px 10px; text-align: left; }
+  td { padding: 7px 10px; border-bottom: 1px solid #eee; }
+  tr:nth-child(even) td { background: #f8f8f6; }
+  .highlight { background: #fff3cd; padding: 2px 5px; border-radius: 3px; }
+  code { background: #f0efea; padding: 2px 6px; border-radius: 3px; font-family: monospace; font-size: 13px; color: #c0392b; }
+  .tip { background: #eef6ee; border-left: 3px solid #27ae60; padding: 10px 14px; border-radius: 4px; margin: 10px 0; font-size: 13px; }
+  pre { background: #1e1e2e; color: #cdd6f4; padding: 18px 20px; border-radius: 8px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 12.5px; line-height: 1.65; margin: 12px 0; }
+  pre .kw { color: #cba6f7; }
+  pre .cm { color: #6c7086; font-style: italic; }
+  pre .st { color: #a6e3a1; }
+  pre .nm { color: #fab387; }
+  pre .cl { color: #89dceb; }
+  .viva-section { max-width: 900px; margin: 0 auto 40px; padding: 0 20px; }
+  .viva-category { background: #fff; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 20px; overflow: hidden; }
+  .viva-cat-header { background: #1a3a5c; color: #fff; padding: 11px 20px; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+  .viva-cat-header:hover { background: #224a73; }
+  .viva-cat-body { padding: 0; }
+  .viva-q { border-bottom: 1px solid #f0f0f0; padding: 14px 20px; }
+  .viva-q:last-child { border-bottom: none; }
+  .viva-q-text { font-size: 14px; font-weight: 700; color: #1a1a18; margin-bottom: 6px; cursor: pointer; display: flex; justify-content: space-between; }
+  .viva-q-text:hover { color: #2c5f8a; }
+  .viva-ans { display: none; font-size: 13.5px; color: #3a3a38; margin-top: 6px; border-left: 3px solid #2c5f8a; padding-left: 12px; }
+  .viva-ans.open { display: block; }
+  footer { text-align: center; padding: 20px; font-size: 12px; color: #aaa; }
+  .algo-box { background: #f8f5ff; border-left: 4px solid #7c4dff; border-radius: 6px; padding: 12px 16px; margin: 10px 0; font-size: 13.5px; }
+  .algo-box strong { color: #4a148c; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>OS Lab Complete Study Guide – SE Sem IV</h1>
+  <p>Thadomal Shahani Engineering College | Dept. of AI &amp; DS | All 10 Programs + Viva Q&amp;A</p>
+</header>
+
+<div class="important-box">
+  <h3>⚠️ Key Topics to Know Before Your Viva</h3>
+  <ul>
+    <li><strong>CPU Scheduling:</strong> FCFS, SJF, SRTF, Round Robin — know formulas for TAT, WT, CT.</li>
+    <li><strong>Memory Allocation:</strong> First Fit vs Best Fit vs Worst Fit — know advantages and fragmentation types.</li>
+    <li><strong>Synchronization:</strong> Producer-Consumer &amp; Dining Philosophers — understand semaphore usage.</li>
+    <li><strong>Disk Scheduling:</strong> FCFS disk — know total head movement calculation.</li>
+    <li><strong>Deadlock:</strong> All 4 conditions + prevention/avoidance/detection strategies.</li>
+    <li><strong>Key formulas:</strong> TAT = CT − AT &nbsp;|&nbsp; WT = TAT − BT &nbsp;|&nbsp; CT = start + BT</li>
+  </ul>
+</div>
+
+<div class="toc">
+  <h2>Programs</h2>
+  <a href="#p1">01 — FCFS CPU Scheduling</a>
+  <a href="#p2">02 — SJF (Shortest Job First) Scheduling</a>
+  <a href="#p3">03 — FCFS Disk Scheduling</a>
+  <a href="#p4">04 — First Fit Memory Allocation</a>
+  <a href="#p5">05 — Best Fit Memory Allocation</a>
+  <a href="#p6">06 — Worst Fit Memory Allocation</a>
+  <a href="#p7">07 — Round Robin Scheduling</a>
+  <a href="#p8">08 — SRTF (Shortest Remaining Time First) Scheduling</a>
+  <a href="#p9">09 — Producer-Consumer Problem</a>
+  <a href="#p10">10 — Dining Philosophers Problem</a>
+  <a href="#viva">Viva Questions &amp; Answers</a>
+</div>
+
+<!-- ===== PROGRAMS SECTION ===== -->
+<div class="section">
+  <div class="module-header">💻 OS Lab Programs</div>
+
+  <!-- ====== P1: FCFS ====== -->
+  <div id="p1" class="q-card">
+    <div class="q-title"><span class="q-num">01</span>FCFS CPU Scheduling</div>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this,'p1-desc')">Description</div>
+      <div class="tab" onclick="switchTab(this,'p1-code')">Java Code</div>
+    </div>
+
+    <div id="p1-desc" class="tab-content active">
+      <span class="mark-badge">DESCRIPTION</span>
+      <h3 class="ans-head">What is FCFS Scheduling?</h3>
+      <p><strong>First Come First Serve (FCFS)</strong> is the simplest CPU scheduling algorithm. Processes are executed in the exact order they arrive in the ready queue — whoever arrives first gets the CPU first. It uses a non-preemptive approach, meaning once a process starts executing, it runs to completion before the CPU is given to the next process.</p>
+
+      <h3 class="ans-head">How It Works</h3>
+      <div class="algo-box">
+        <strong>Algorithm:</strong><br>
+        1. Accept all processes with their Arrival Time (AT) and Burst Time (BT).<br>
+        2. Sort processes by Arrival Time (ascending).<br>
+        3. Simulate execution one by one: if CPU is idle before a process arrives, fast-forward <code>currentTime</code> to that process's AT.<br>
+        4. Compute: <strong>CT = currentTime + BT</strong>, then <strong>TAT = CT − AT</strong>, then <strong>WT = TAT − BT</strong>.<br>
+        5. Average TAT and Average WT = sum / n.
+      </div>
+
+      <h3 class="ans-head">Key Formulas</h3>
+      <table>
+        <tr><th>Metric</th><th>Formula</th></tr>
+        <tr><td>Completion Time (CT)</td><td>Time when process finishes execution</td></tr>
+        <tr><td>Turnaround Time (TAT)</td><td>CT − Arrival Time</td></tr>
+        <tr><td>Waiting Time (WT)</td><td>TAT − Burst Time</td></tr>
+      </table>
+
+      <h3 class="ans-head">Advantages &amp; Disadvantages</h3>
+      <ul>
+        <li>✅ Simple to implement and understand</li>
+        <li>✅ No starvation — every process eventually runs</li>
+        <li>❌ <strong>Convoy Effect</strong>: A long process can hold up many short ones behind it</li>
+        <li>❌ High average waiting time in general</li>
+        <li>❌ Not suitable for time-sharing systems</li>
+      </ul>
+      <div class="tip">💡 Remember: FCFS is <strong>non-preemptive</strong>. Once a process starts, it cannot be stopped. The CPU is never taken away mid-execution.</div>
+    </div>
+
+    <div id="p1-code" class="tab-content">
+      <span class="mark-badge">JAVA CODE</span>
+<pre>
+<span class="kw">import</span> java.util.*;
+
+<span class="kw">class</span> <span class="cl">FCFS_Scheduling</span>
+{
+    <span class="kw">public static void</span> <span class="nm">main</span>(String args[])
+    {
+        Scanner sc = <span class="kw">new</span> Scanner(System.in);
+
+        System.out.print(<span class="st">"Enter the number of processes: "</span>);
+        <span class="kw">int</span> n = sc.nextInt();
+
+        <span class="kw">int</span>[] pid = <span class="kw">new int</span>[n];
+        <span class="kw">int</span>[] at  = <span class="kw">new int</span>[n]; <span class="cm">// arrival time</span>
+        <span class="kw">int</span>[] bt  = <span class="kw">new int</span>[n]; <span class="cm">// burst time</span>
+        <span class="kw">int</span>[] ct  = <span class="kw">new int</span>[n]; <span class="cm">// completion time</span>
+        <span class="kw">int</span>[] tat = <span class="kw">new int</span>[n]; <span class="cm">// turnaround time</span>
+        <span class="kw">int</span>[] wt  = <span class="kw">new int</span>[n]; <span class="cm">// waiting time</span>
+
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++)
+        {
+            pid[i] = i + 1;
+            System.out.print(<span class="st">"Enter Arrival Time and Burst Time for Process "</span> + (i + 1) + <span class="st">": "</span>);
+            at[i] = sc.nextInt();
+            bt[i] = sc.nextInt();
+        }
+
+        <span class="cm">// Sort processes by Arrival Time (ascending)</span>
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n - 1; i++)
+        {
+            <span class="kw">for</span> (<span class="kw">int</span> j = i + 1; j &lt; n; j++)
+            {
+                <span class="kw">if</span> (at[i] &gt; at[j])
+                {
+                    <span class="kw">int</span> tempAT = at[i]; at[i] = at[j]; at[j] = tempAT;
+                    <span class="kw">int</span> tempBT = bt[i]; bt[i] = bt[j]; bt[j] = tempBT;
+                    <span class="kw">int</span> tempPID = pid[i]; pid[i] = pid[j]; pid[j] = tempPID;
+                }
+            }
+        }
+
+        <span class="kw">double</span> totalTAT = 0.0;
+        <span class="kw">double</span> totalWT  = 0.0;
+        <span class="kw">int</span> currentTime  = 0;
+
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++)
+        {
+            <span class="kw">if</span> (currentTime &lt; at[i]) currentTime = at[i]; <span class="cm">// CPU idle gap</span>
+
+            ct[i]  = currentTime + bt[i];
+            currentTime = ct[i];
+            tat[i] = ct[i] - at[i];
+            wt[i]  = tat[i] - bt[i];
+
+            totalTAT += tat[i];
+            totalWT  += wt[i];
+        }
+
+        System.out.println(<span class="st">"\nPID\tArrival\tBurst\tCompletion\tTurnaround\tWaiting"</span>);
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++)
+            System.out.println(<span class="st">"P"</span> + pid[i] + <span class="st">"\t"</span> + at[i] + <span class="st">"\t"</span> + bt[i] + <span class="st">"\t"</span> + ct[i] + <span class="st">"\t\t"</span> + tat[i] + <span class="st">"\t\t"</span> + wt[i]);
+
+        System.out.printf(<span class="st">"\nAverage Turnaround Time: %.2f\n"</span>, totalTAT / n);
+        System.out.printf(<span class="st">"Average Waiting Time: %.2f\n"</span>, totalWT / n);
+        sc.close();
+    }
+}
+</pre>
+    </div>
+  </div>
+
+  <!-- ====== P2: SJF ====== -->
+  <div id="p2" class="q-card">
+    <div class="q-title"><span class="q-num">02</span>SJF – Shortest Job First Scheduling</div>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this,'p2-desc')">Description</div>
+      <div class="tab" onclick="switchTab(this,'p2-code')">Java Code</div>
+    </div>
+
+    <div id="p2-desc" class="tab-content active">
+      <span class="mark-badge">DESCRIPTION</span>
+      <h3 class="ans-head">What is SJF Scheduling?</h3>
+      <p><strong>Shortest Job First (SJF)</strong> selects the process with the smallest Burst Time from the ready queue. This is a <strong>non-preemptive</strong> algorithm — once a process starts, it runs to completion. Among all arrived processes, the one with the least BT is picked next. If two processes have the same BT, the one with the earlier Arrival Time is preferred (tie-breaker).</p>
+
+      <h3 class="ans-head">How It Works</h3>
+      <div class="algo-box">
+        <strong>Algorithm:</strong><br>
+        1. At every moment, look at all processes that have arrived (AT ≤ currentTime) and are not yet completed (ct[i] == 0).<br>
+        2. Pick the one with minimum BT. Tie? Pick smaller AT.<br>
+        3. Run it to completion: CT = currentTime + BT.<br>
+        4. If no process is ready, increment currentTime by 1 (CPU idle).<br>
+        5. Repeat until all processes complete.
+      </div>
+
+      <h3 class="ans-head">Important Design Note in This Code</h3>
+      <p>Instead of a separate <code>boolean[] isCompleted</code> array, this implementation reuses the <code>ct[]</code> array itself. A process is considered completed when <code>ct[i] != 0</code> (since a valid completion time is always &gt; 0). This is a clean trick to save an extra array.</p>
+
+      <h3 class="ans-head">Advantages &amp; Disadvantages</h3>
+      <ul>
+        <li>✅ Minimum average waiting time among all non-preemptive algorithms</li>
+        <li>✅ Optimal for batch systems where burst times are known in advance</li>
+        <li>❌ <strong>Starvation</strong>: Long processes may never get CPU if short ones keep arriving</li>
+        <li>❌ Burst time is not always known beforehand in real systems</li>
+      </ul>
+      <div class="tip">💡 SJF is also called <strong>SPN (Shortest Process Next)</strong>. Its preemptive version is SRTF.</div>
+    </div>
+
+    <div id="p2-code" class="tab-content">
+      <span class="mark-badge">JAVA CODE</span>
+<pre>
+<span class="kw">import</span> java.util.*;
+
+<span class="kw">class</span> <span class="cl">SJF_Scheduling</span>
+{
+    <span class="kw">public static void</span> <span class="nm">main</span>(String args[])
+    {
+        Scanner sc = <span class="kw">new</span> Scanner(System.in);
+
+        System.out.print(<span class="st">"Enter the number of processes: "</span>);
+        <span class="kw">int</span> n = sc.nextInt();
+
+        <span class="kw">int</span>[] pid = <span class="kw">new int</span>[n];
+        <span class="kw">int</span>[] at  = <span class="kw">new int</span>[n];
+        <span class="kw">int</span>[] bt  = <span class="kw">new int</span>[n];
+        <span class="kw">int</span>[] ct  = <span class="kw">new int</span>[n]; <span class="cm">// ct[i]==0 means not yet done</span>
+        <span class="kw">int</span>[] tat = <span class="kw">new int</span>[n];
+        <span class="kw">int</span>[] wt  = <span class="kw">new int</span>[n];
+
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++)
+        {
+            pid[i] = i + 1;
+            System.out.print(<span class="st">"Enter Arrival Time and Burst Time for Process "</span> + (i+1) + <span class="st">": "</span>);
+            at[i] = sc.nextInt();
+            bt[i] = sc.nextInt();
+        }
+
+        <span class="kw">int</span> currentTime = 0, completedCount = 0;
+        <span class="kw">double</span> totalTAT = 0.0, totalWT = 0.0;
+
+        <span class="kw">while</span> (completedCount &lt; n)
+        {
+            <span class="kw">int</span> shortestIdx = -1;
+            <span class="kw">int</span> minBT = Integer.MAX_VALUE;
+
+            <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++)
+            {
+                <span class="kw">if</span> (at[i] &lt;= currentTime &amp;&amp; ct[i] == 0) <span class="cm">// arrived &amp; not done</span>
+                {
+                    <span class="kw">if</span> (bt[i] &lt; minBT) { minBT = bt[i]; shortestIdx = i; }
+                    <span class="kw">else if</span> (bt[i] == minBT &amp;&amp; at[i] &lt; at[shortestIdx]) shortestIdx = i;
+                }
+            }
+
+            <span class="kw">if</span> (shortestIdx == -1) { currentTime++; } <span class="cm">// CPU idle</span>
+            <span class="kw">else</span>
+            {
+                ct[shortestIdx]  = currentTime + bt[shortestIdx];
+                currentTime      = ct[shortestIdx];
+                tat[shortestIdx] = ct[shortestIdx] - at[shortestIdx];
+                wt[shortestIdx]  = tat[shortestIdx] - bt[shortestIdx];
+                totalTAT += tat[shortestIdx];
+                totalWT  += wt[shortestIdx];
+                completedCount++;
+            }
+        }
+
+        System.out.println(<span class="st">"\nPID\tArrival\tBurst\tCompletion\tTurnaround\tWaiting"</span>);
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++)
+            System.out.println(<span class="st">"P"</span>+pid[i]+<span class="st">"\t"</span>+at[i]+<span class="st">"\t"</span>+bt[i]+<span class="st">"\t"</span>+ct[i]+<span class="st">"\t\t"</span>+tat[i]+<span class="st">"\t\t"</span>+wt[i]);
+
+        System.out.printf(<span class="st">"\nAverage Turnaround Time: %.2f\n"</span>, totalTAT / n);
+        System.out.printf(<span class="st">"Average Waiting Time: %.2f\n"</span>, totalWT / n);
+        sc.close();
+    }
+}
+</pre>
+    </div>
+  </div>
+
+  <!-- ====== P3: FCFS DISK ====== -->
+  <div id="p3" class="q-card">
+    <div class="q-title"><span class="q-num">03</span>FCFS Disk Scheduling</div>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this,'p3-desc')">Description</div>
+      <div class="tab" onclick="switchTab(this,'p3-code')">Java Code</div>
+    </div>
+
+    <div id="p3-desc" class="tab-content active">
+      <span class="mark-badge">DESCRIPTION</span>
+      <h3 class="ans-head">What is Disk Scheduling?</h3>
+      <p>In an OS, multiple processes may request access to different tracks on a hard disk simultaneously. The <strong>disk scheduling algorithm</strong> determines the order in which these requests are serviced, with the goal of minimizing the <strong>total head movement</strong> (measured in number of cylinders traversed).</p>
+
+      <h3 class="ans-head">FCFS Disk Scheduling</h3>
+      <p>Just like CPU-FCFS, disk requests are served in the <strong>exact order they arrive</strong>, with no reordering or optimization. The disk read/write head simply jumps from one requested track to the next in sequence.</p>
+
+      <div class="algo-box">
+        <strong>Algorithm:</strong><br>
+        1. Start at the initial head position.<br>
+        2. For each request in order: move head to that track.<br>
+        3. Distance = |current position − next request|.<br>
+        4. Accumulate total head movement.<br>
+        5. Print the traversal path and total movement.
+      </div>
+
+      <h3 class="ans-head">Example</h3>
+      <p>Head starts at <strong>50</strong>. Requests: 82, 170, 43, 140, 24, 16, 190</p>
+      <p>Path: 50 → 82 → 170 → 43 → 140 → 24 → 16 → 190</p>
+      <p>Total movement = 32 + 88 + 127 + 97 + 116 + 8 + 174 = <strong>642 cylinders</strong></p>
+
+      <h3 class="ans-head">Advantages &amp; Disadvantages</h3>
+      <ul>
+        <li>✅ Simple, fair — no request is reordered or starved</li>
+        <li>❌ Not optimal — head may move back and forth wildly</li>
+        <li>❌ High seek time compared to SSTF, SCAN, C-SCAN</li>
+      </ul>
+      <div class="tip">💡 FCFS disk scheduling is fair but inefficient. Real OS disk schedulers use algorithms like <strong>SSTF</strong> (Shortest Seek Time First) or <strong>SCAN (Elevator)</strong> for better performance.</div>
+    </div>
+
+    <div id="p3-code" class="tab-content">
+      <span class="mark-badge">JAVA CODE</span>
+<pre>
+<span class="kw">import</span> java.util.*;
+
+<span class="kw">class</span> <span class="cl">FCFS_Disk_Scheduling</span>
+{
+    <span class="kw">public static void</span> <span class="nm">main</span>(String args[])
+    {
+        Scanner sc = <span class="kw">new</span> Scanner(System.in);
+
+        System.out.print(<span class="st">"Enter the initial position of the read/write head: "</span>);
+        <span class="kw">int</span> initialHead = sc.nextInt();
+
+        System.out.print(<span class="st">"Enter the number of disk requests: "</span>);
+        <span class="kw">int</span> n = sc.nextInt();
+
+        <span class="kw">int</span>[] requests = <span class="kw">new int</span>[n];
+        System.out.println(<span class="st">"Enter the track requests one by one:"</span>);
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++) requests[i] = sc.nextInt();
+
+        <span class="kw">int</span> totalHeadMovement = 0;
+        <span class="kw">int</span> currentHead = initialHead;
+
+        System.out.println(<span class="st">"\nPath of the Read/Write Head:"</span>);
+        System.out.print(initialHead);
+
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++)
+        {
+            <span class="kw">int</span> distance = Math.abs(requests[i] - currentHead);
+            totalHeadMovement += distance;
+            currentHead = requests[i];
+            System.out.print(<span class="st">" -> "</span> + currentHead);
+        }
+
+        System.out.println(<span class="st">"\n\nTotal Head Movement: "</span> + totalHeadMovement + <span class="st">" cylinders"</span>);
+        sc.close();
+    }
+}
+</pre>
+    </div>
+  </div>
+
+  <!-- ====== P4: FIRST FIT ====== -->
+  <div id="p4" class="q-card">
+    <div class="q-title"><span class="q-num">04</span>First Fit Memory Allocation</div>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this,'p4-desc')">Description</div>
+      <div class="tab" onclick="switchTab(this,'p4-code')">Java Code</div>
+    </div>
+
+    <div id="p4-desc" class="tab-content active">
+      <span class="mark-badge">DESCRIPTION</span>
+      <h3 class="ans-head">What is Memory Allocation?</h3>
+      <p>When multiple processes need to be loaded into RAM, the OS must decide which block of free memory to assign each process. The memory is divided into fixed or variable-sized <strong>blocks (holes)</strong>, and different strategies exist to allocate them.</p>
+
+      <h3 class="ans-head">First Fit Strategy</h3>
+      <p><strong>First Fit</strong> scans memory blocks from the beginning and allocates the <strong>first block that is large enough</strong> to hold the process. It stops searching as soon as a fit is found.</p>
+
+      <div class="algo-box">
+        <strong>Algorithm:</strong><br>
+        1. For each process, scan all memory blocks from Block 1 onwards.<br>
+        2. If blockSize[j] ≥ processSize[i] → allocate. Reduce block size. <strong>Break.</strong><br>
+        3. If no block fits → process is "Not Allocated".<br>
+        4. Print allocation table.
+      </div>
+
+      <h3 class="ans-head">Comparison Table</h3>
+      <table>
+        <tr><th>Strategy</th><th>Picks Block That Is...</th><th>Key Trait</th></tr>
+        <tr><td>First Fit</td><td>First sufficient one</td><td>Fastest search, moderate fragmentation</td></tr>
+        <tr><td>Best Fit</td><td>Smallest sufficient one</td><td>Least wasted space per allocation</td></tr>
+        <tr><td>Worst Fit</td><td>Largest available one</td><td>Leaves largest leftover holes</td></tr>
+      </table>
+
+      <h3 class="ans-head">Fragmentation</h3>
+      <ul>
+        <li><strong>External Fragmentation:</strong> Enough total free memory exists, but it's not contiguous.</li>
+        <li><strong>Internal Fragmentation:</strong> Allocated block is larger than needed — wasted space inside the block.</li>
+      </ul>
+      <div class="tip">💡 First Fit is the <strong>fastest</strong> among the three because it stops at the first fit. Best Fit and Worst Fit must scan all blocks to find the extreme.</div>
+    </div>
+
+    <div id="p4-code" class="tab-content">
+      <span class="mark-badge">JAVA CODE</span>
+<pre>
+<span class="kw">import</span> java.util.Scanner;
+
+<span class="kw">class</span> <span class="cl">First_Fit_Allocation</span>
+{
+    <span class="kw">public static void</span> <span class="nm">main</span>(String[] args)
+    {
+        Scanner sc = <span class="kw">new</span> Scanner(System.in);
+
+        System.out.print(<span class="st">"Enter number of memory blocks: "</span>);
+        <span class="kw">int</span> m = sc.nextInt();
+        <span class="kw">int</span>[] blockSize = <span class="kw">new int</span>[m];
+        System.out.println(<span class="st">"Enter the size of each block:"</span>);
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; m; i++) { System.out.print(<span class="st">"Block "</span>+(i+1)+<span class="st">": "</span>); blockSize[i] = sc.nextInt(); }
+
+        System.out.print(<span class="st">"\nEnter number of processes: "</span>);
+        <span class="kw">int</span> n = sc.nextInt();
+        <span class="kw">int</span>[] processSize = <span class="kw">new int</span>[n];
+        System.out.println(<span class="st">"Enter the size of each process:"</span>);
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++) { System.out.print(<span class="st">"Process "</span>+(i+1)+<span class="st">": "</span>); processSize[i] = sc.nextInt(); }
+
+        <span class="kw">int</span>[] allocation = <span class="kw">new int</span>[n];
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++) allocation[i] = -1;
+
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++)         <span class="cm">// for every process</span>
+        {
+            <span class="kw">for</span> (<span class="kw">int</span> j = 0; j &lt; m; j++)     <span class="cm">// scan blocks in order</span>
+            {
+                <span class="kw">if</span> (blockSize[j] &gt;= processSize[i])
+                {
+                    allocation[i] = j;
+                    blockSize[j] -= processSize[i];
+                    <span class="kw">break</span>; <span class="cm">// FIRST fit — stop here!</span>
+                }
+            }
+        }
+
+        System.out.println(<span class="st">"\nProcess No.\tProcess Size\tBlock No."</span>);
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++)
+        {
+            System.out.print(<span class="st">"P"</span>+(i+1)+<span class="st">"\t\t"</span>+processSize[i]+<span class="st">"\t\t"</span>);
+            System.out.println(allocation[i] != -1 ? (allocation[i]+1) : <span class="st">"Not Allocated"</span>);
+        }
+        sc.close();
+    }
+}
+</pre>
+    </div>
+  </div>
+
+  <!-- ====== P5: BEST FIT ====== -->
+  <div id="p5" class="q-card">
+    <div class="q-title"><span class="q-num">05</span>Best Fit Memory Allocation</div>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this,'p5-desc')">Description</div>
+      <div class="tab" onclick="switchTab(this,'p5-code')">Java Code</div>
+    </div>
+
+    <div id="p5-desc" class="tab-content active">
+      <span class="mark-badge">DESCRIPTION</span>
+      <h3 class="ans-head">Best Fit Strategy</h3>
+      <p><strong>Best Fit</strong> searches all available memory blocks and allocates the one that is the <strong>smallest block that is still large enough</strong> for the process. The idea is to minimise wasted space (leftover fragment) after each allocation.</p>
+
+      <div class="algo-box">
+        <strong>Algorithm:</strong><br>
+        1. For each process, scan <strong>ALL</strong> memory blocks (no early break).<br>
+        2. Track the block with minimum size that still fits: <code>if (blockSize[j] &lt; blockSize[bestIdx])</code>.<br>
+        3. After scanning all blocks, allocate to <code>bestIdx</code>.<br>
+        4. Reduce block size by process size.
+      </div>
+
+      <h3 class="ans-head">Why Best Fit Isn't Always "Best"</h3>
+      <p>Despite the name, Best Fit can produce many tiny leftover fragments that are too small to be useful for any future process. This leads to significant <strong>external fragmentation</strong> over time. It is also slower than First Fit because it always scans all blocks.</p>
+
+      <h3 class="ans-head">Key Difference from First Fit</h3>
+      <ul>
+        <li>First Fit: uses <code>break</code> after first match → fast</li>
+        <li>Best Fit: <strong>no break</strong>, scans all → finds tightest fit</li>
+        <li>Condition: <code>blockSize[j] &lt; blockSize[bestIdx]</code> (smaller = better)</li>
+      </ul>
+      <div class="tip">💡 Best Fit minimises leftover space per allocation but causes more fragmentation overall in the long run.</div>
+    </div>
+
+    <div id="p5-code" class="tab-content">
+      <span class="mark-badge">JAVA CODE</span>
+<pre>
+<span class="kw">import</span> java.util.Scanner;
+
+<span class="kw">class</span> <span class="cl">Best_Fit_Allocation</span>
+{
+    <span class="kw">public static void</span> <span class="nm">main</span>(String[] args)
+    {
+        Scanner sc = <span class="kw">new</span> Scanner(System.in);
+
+        System.out.print(<span class="st">"Enter number of memory blocks: "</span>);
+        <span class="kw">int</span> m = sc.nextInt();
+        <span class="kw">int</span>[] blockSize = <span class="kw">new int</span>[m];
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; m; i++) { System.out.print(<span class="st">"Block "</span>+(i+1)+<span class="st">" size: "</span>); blockSize[i] = sc.nextInt(); }
+
+        System.out.print(<span class="st">"\nEnter number of processes: "</span>);
+        <span class="kw">int</span> n = sc.nextInt();
+        <span class="kw">int</span>[] processSize = <span class="kw">new int</span>[n];
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++) { System.out.print(<span class="st">"Process "</span>+(i+1)+<span class="st">" size: "</span>); processSize[i] = sc.nextInt(); }
+
+        <span class="kw">int</span>[] allocation = <span class="kw">new int</span>[n];
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++) allocation[i] = -1;
+
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++)
+        {
+            <span class="kw">int</span> bestIdx = -1;
+
+            <span class="kw">for</span> (<span class="kw">int</span> j = 0; j &lt; m; j++) <span class="cm">// scan ALL blocks</span>
+            {
+                <span class="kw">if</span> (blockSize[j] &gt;= processSize[i])
+                {
+                    <span class="cm">// First find, OR smaller than current best</span>
+                    <span class="kw">if</span> (bestIdx == -1 || blockSize[j] &lt; blockSize[bestIdx])
+                        bestIdx = j;
+                }
+            }
+
+            <span class="kw">if</span> (bestIdx != -1)
+            {
+                allocation[i] = bestIdx;
+                blockSize[bestIdx] -= processSize[i];
+            }
+        }
+
+        System.out.println(<span class="st">"\nProcess No.\tProcess Size\tBlock No."</span>);
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++)
+        {
+            System.out.print(<span class="st">"P"</span>+(i+1)+<span class="st">"\t\t"</span>+processSize[i]+<span class="st">"\t\t"</span>);
+            System.out.println(allocation[i] != -1 ? (allocation[i]+1) : <span class="st">"Not Allocated"</span>);
+        }
+        sc.close();
+    }
+}
+</pre>
+    </div>
+  </div>
+
+  <!-- ====== P6: WORST FIT ====== -->
+  <div id="p6" class="q-card">
+    <div class="q-title"><span class="q-num">06</span>Worst Fit Memory Allocation</div>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this,'p6-desc')">Description</div>
+      <div class="tab" onclick="switchTab(this,'p6-code')">Java Code</div>
+    </div>
+
+    <div id="p6-desc" class="tab-content active">
+      <span class="mark-badge">DESCRIPTION</span>
+      <h3 class="ans-head">Worst Fit Strategy</h3>
+      <p><strong>Worst Fit</strong> is the opposite of Best Fit — it allocates the process to the <strong>largest available memory block</strong>. The logic is that by using the biggest block, the leftover fragment will also be large, keeping it useful for future allocations rather than creating tiny unusable holes.</p>
+
+      <div class="algo-box">
+        <strong>Algorithm:</strong><br>
+        1. For each process, scan <strong>ALL</strong> memory blocks.<br>
+        2. Track the block with maximum size that fits: <code>if (blockSize[j] &gt; blockSize[worstIdx])</code>.<br>
+        3. After scanning, allocate to <code>worstIdx</code>.<br>
+        4. Reduce block size by process size.
+      </div>
+
+      <h3 class="ans-head">The Three Strategies at a Glance</h3>
+      <table>
+        <tr><th>Strategy</th><th>Condition to Update Index</th><th>Picks the...</th></tr>
+        <tr><td>First Fit</td><td>First block ≥ processSize (then break)</td><td>First sufficient block</td></tr>
+        <tr><td>Best Fit</td><td><code>blockSize[j] &lt; blockSize[bestIdx]</code></td><td>Smallest sufficient block</td></tr>
+        <tr><td>Worst Fit</td><td><code>blockSize[j] &gt; blockSize[worstIdx]</code></td><td>Largest sufficient block</td></tr>
+      </table>
+
+      <div class="tip">💡 Worst Fit results in the largest leftover holes after allocation, which can be reused for bigger processes later. However, it may exhaust large blocks quickly.</div>
+    </div>
+
+    <div id="p6-code" class="tab-content">
+      <span class="mark-badge">JAVA CODE</span>
+<pre>
+<span class="kw">import</span> java.util.Scanner;
+
+<span class="kw">class</span> <span class="cl">Worst_Fit_Allocation</span>
+{
+    <span class="kw">public static void</span> <span class="nm">main</span>(String[] args)
+    {
+        Scanner sc = <span class="kw">new</span> Scanner(System.in);
+
+        System.out.print(<span class="st">"Enter number of memory blocks: "</span>);
+        <span class="kw">int</span> m = sc.nextInt();
+        <span class="kw">int</span>[] blockSize = <span class="kw">new int</span>[m];
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; m; i++) { System.out.print(<span class="st">"Block "</span>+(i+1)+<span class="st">" size: "</span>); blockSize[i] = sc.nextInt(); }
+
+        System.out.print(<span class="st">"\nEnter number of processes: "</span>);
+        <span class="kw">int</span> n = sc.nextInt();
+        <span class="kw">int</span>[] processSize = <span class="kw">new int</span>[n];
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++) { System.out.print(<span class="st">"Process "</span>+(i+1)+<span class="st">" size: "</span>); processSize[i] = sc.nextInt(); }
+
+        <span class="kw">int</span>[] allocation = <span class="kw">new int</span>[n];
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++) allocation[i] = -1;
+
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++)
+        {
+            <span class="kw">int</span> worstIdx = -1;
+
+            <span class="kw">for</span> (<span class="kw">int</span> j = 0; j &lt; m; j++) <span class="cm">// scan ALL blocks</span>
+            {
+                <span class="kw">if</span> (blockSize[j] &gt;= processSize[i])
+                {
+                    <span class="cm">// First find, OR LARGER than current worst find</span>
+                    <span class="kw">if</span> (worstIdx == -1 || blockSize[j] &gt; blockSize[worstIdx])
+                        worstIdx = j;
+                }
+            }
+
+            <span class="kw">if</span> (worstIdx != -1)
+            {
+                allocation[i] = worstIdx;
+                blockSize[worstIdx] -= processSize[i];
+            }
+        }
+
+        System.out.println(<span class="st">"\nProcess No.\tProcess Size\tBlock No."</span>);
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++)
+        {
+            System.out.print(<span class="st">"P"</span>+(i+1)+<span class="st">"\t\t"</span>+processSize[i]+<span class="st">"\t\t"</span>);
+            System.out.println(allocation[i] != -1 ? (allocation[i]+1) : <span class="st">"Not Allocated"</span>);
+        }
+        sc.close();
+    }
+}
+</pre>
+    </div>
+  </div>
+
+  <!-- ====== P7: ROUND ROBIN ====== -->
+  <div id="p7" class="q-card">
+    <div class="q-title"><span class="q-num">07</span>Round Robin Scheduling</div>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this,'p7-desc')">Description</div>
+      <div class="tab" onclick="switchTab(this,'p7-code')">Java Code</div>
+    </div>
+
+    <div id="p7-desc" class="tab-content active">
+      <span class="mark-badge">DESCRIPTION</span>
+      <h3 class="ans-head">What is Round Robin?</h3>
+      <p><strong>Round Robin (RR)</strong> is a <strong>preemptive</strong> CPU scheduling algorithm designed for time-sharing systems. Every process gets a fixed time slot called the <strong>Time Quantum (TQ)</strong>. If a process doesn't finish within its quantum, it's preempted and sent back to the end of the ready queue. This ensures every process gets a fair share of the CPU.</p>
+
+      <h3 class="ans-head">How It Works</h3>
+      <div class="algo-box">
+        <strong>Algorithm:</strong><br>
+        1. Take arrival time, burst time, and time quantum as input.<br>
+        2. Copy BT into RT[] (remaining time array).<br>
+        3. Cycle through all processes in a loop:<br>
+        &nbsp;&nbsp;&nbsp;• If process has arrived (AT ≤ currentTime) and RT &gt; 0:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;– If RT &gt; TQ: run for TQ, reduce RT by TQ.<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;– If RT ≤ TQ: run for RT, mark done, record CT.<br>
+        4. If no process ran in a full cycle → CPU idle, increment time.<br>
+        5. Calculate TAT and WT when each process finishes.
+      </div>
+
+      <h3 class="ans-head">Effect of Time Quantum</h3>
+      <table>
+        <tr><th>Time Quantum</th><th>Behaviour</th></tr>
+        <tr><td>Very small</td><td>High context switching overhead, slow</td></tr>
+        <tr><td>Very large</td><td>Degenerates into FCFS</td></tr>
+        <tr><td>Optimal (~80% of burst times)</td><td>Best balance of fairness and performance</td></tr>
+      </table>
+
+      <ul>
+        <li>✅ Fair to all processes — no starvation</li>
+        <li>✅ Good for interactive/time-sharing systems</li>
+        <li>❌ Higher average TAT than SJF due to context switching</li>
+      </ul>
+      <div class="tip">💡 RR is the most widely used scheduling algorithm in real operating systems (e.g., Linux uses a variant called CFS — Completely Fair Scheduler).</div>
+    </div>
+
+    <div id="p7-code" class="tab-content">
+      <span class="mark-badge">JAVA CODE</span>
+<pre>
+<span class="kw">import</span> java.util.Scanner;
+
+<span class="kw">class</span> <span class="cl">RoundRobin_Scheduling</span>
+{
+    <span class="kw">public static void</span> <span class="nm">main</span>(String args[])
+    {
+        Scanner sc = <span class="kw">new</span> Scanner(System.in);
+        System.out.print(<span class="st">"Enter number of processes: "</span>);
+        <span class="kw">int</span> n = sc.nextInt();
+
+        <span class="kw">int</span>[] pid = <span class="kw">new int</span>[n], at = <span class="kw">new int</span>[n], bt = <span class="kw">new int</span>[n];
+        <span class="kw">int</span>[] rt  = <span class="kw">new int</span>[n]; <span class="cm">// Remaining Time</span>
+        <span class="kw">int</span>[] ct  = <span class="kw">new int</span>[n], tat = <span class="kw">new int</span>[n], wt = <span class="kw">new int</span>[n];
+
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++)
+        {
+            pid[i] = i + 1;
+            System.out.print(<span class="st">"Enter Arrival and Burst Time for Process "</span>+(i+1)+<span class="st">": "</span>);
+            at[i] = sc.nextInt(); bt[i] = sc.nextInt(); rt[i] = bt[i];
+        }
+
+        System.out.print(<span class="st">"Enter Time Quantum: "</span>);
+        <span class="kw">int</span> tq = sc.nextInt();
+
+        <span class="kw">int</span> currentTime = 0, completedCount = 0;
+        <span class="kw">double</span> totalTAT = 0.0, totalWT = 0.0;
+
+        <span class="kw">while</span> (completedCount &lt; n)
+        {
+            <span class="kw">int</span> executedThisCycle = 0;
+
+            <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++)
+            {
+                <span class="kw">if</span> (at[i] &lt;= currentTime &amp;&amp; rt[i] &gt; 0)
+                {
+                    executedThisCycle++;
+                    <span class="kw">if</span> (rt[i] &gt; tq) { currentTime += tq; rt[i] -= tq; }
+                    <span class="kw">else</span>
+                    {
+                        currentTime += rt[i]; rt[i] = 0;
+                        ct[i]  = currentTime;
+                        tat[i] = ct[i] - at[i];
+                        wt[i]  = tat[i] - bt[i];
+                        totalTAT += tat[i]; totalWT += wt[i];
+                        completedCount++;
+                    }
+                }
+            }
+            <span class="kw">if</span> (executedThisCycle == 0) currentTime++; <span class="cm">// CPU idle</span>
+        }
+
+        System.out.println(<span class="st">"\nPID\tArrival\tBurst\tCompletion\tTurnaround\tWaiting"</span>);
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++)
+            System.out.println(<span class="st">"P"</span>+pid[i]+<span class="st">"\t"</span>+at[i]+<span class="st">"\t"</span>+bt[i]+<span class="st">"\t"</span>+ct[i]+<span class="st">"\t\t"</span>+tat[i]+<span class="st">"\t\t"</span>+wt[i]);
+        System.out.printf(<span class="st">"\nAverage TAT: %.2f | Average WT: %.2f\n"</span>, totalTAT/n, totalWT/n);
+        sc.close();
+    }
+}
+</pre>
+    </div>
+  </div>
+
+  <!-- ====== P8: SRTF ====== -->
+  <div id="p8" class="q-card">
+    <div class="q-title"><span class="q-num">08</span>SRTF – Shortest Remaining Time First</div>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this,'p8-desc')">Description</div>
+      <div class="tab" onclick="switchTab(this,'p8-code')">Java Code</div>
+    </div>
+
+    <div id="p8-desc" class="tab-content active">
+      <span class="mark-badge">DESCRIPTION</span>
+      <h3 class="ans-head">What is SRTF?</h3>
+      <p><strong>SRTF (Shortest Remaining Time First)</strong> is the <strong>preemptive version of SJF</strong>. At every clock tick, the CPU checks if any newly arrived process has a shorter remaining burst time than the currently running one. If yes, the current process is preempted and the shorter one takes over.</p>
+
+      <h3 class="ans-head">How It Works</h3>
+      <div class="algo-box">
+        <strong>Algorithm (runs tick-by-tick):</strong><br>
+        1. At each clock tick, scan all arrived processes with RT &gt; 0.<br>
+        2. Pick the one with minimum remaining time (tie → smaller AT).<br>
+        3. Execute it for exactly <strong>1 millisecond</strong>: <code>rt[i]--; currentTime++;</code><br>
+        4. When a process's RT reaches 0 → record CT, compute TAT and WT.<br>
+        5. If no process ready → CPU idles (currentTime++).<br>
+        6. Repeat until all processes complete.
+      </div>
+
+      <h3 class="ans-head">SRTF vs SJF</h3>
+      <table>
+        <tr><th>Feature</th><th>SJF (Non-preemptive)</th><th>SRTF (Preemptive)</th></tr>
+        <tr><td>Preemption</td><td>No — runs to completion</td><td>Yes — can be stopped anytime</td></tr>
+        <tr><td>Basis of selection</td><td>Burst Time at start</td><td>Remaining Time at each tick</td></tr>
+        <tr><td>Granularity</td><td>Per process</td><td>Per millisecond</td></tr>
+        <tr><td>Performance</td><td>Good average WT</td><td>Optimal average WT</td></tr>
+      </table>
+
+      <ul>
+        <li>✅ <strong>Theoretically optimal</strong> — gives minimum average WT and TAT</li>
+        <li>❌ High overhead due to frequent context switching every millisecond</li>
+        <li>❌ Risk of starvation for long processes</li>
+      </ul>
+      <div class="tip">💡 SRTF is the <strong>optimal scheduling algorithm</strong> in terms of average waiting time. However, it's impractical in real OS because burst times are generally not known in advance.</div>
+    </div>
+
+    <div id="p8-code" class="tab-content">
+      <span class="mark-badge">JAVA CODE</span>
+<pre>
+<span class="kw">import</span> java.util.Scanner;
+
+<span class="kw">class</span> <span class="cl">SRTF_Scheduling</span>
+{
+    <span class="kw">public static void</span> <span class="nm">main</span>(String args[])
+    {
+        Scanner sc = <span class="kw">new</span> Scanner(System.in);
+        System.out.print(<span class="st">"Enter number of processes: "</span>);
+        <span class="kw">int</span> n = sc.nextInt();
+
+        <span class="kw">int</span>[] pid = <span class="kw">new int</span>[n], at = <span class="kw">new int</span>[n], bt = <span class="kw">new int</span>[n];
+        <span class="kw">int</span>[] rt  = <span class="kw">new int</span>[n]; <span class="cm">// Remaining Time tracker</span>
+        <span class="kw">int</span>[] ct  = <span class="kw">new int</span>[n], tat = <span class="kw">new int</span>[n], wt = <span class="kw">new int</span>[n];
+
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++)
+        {
+            pid[i] = i + 1;
+            System.out.print(<span class="st">"Enter Arrival and Burst Time for Process "</span>+(i+1)+<span class="st">": "</span>);
+            at[i] = sc.nextInt(); bt[i] = sc.nextInt(); rt[i] = bt[i];
+        }
+
+        <span class="kw">int</span> currentTime = 0, completedCount = 0;
+        <span class="kw">double</span> totalTAT = 0.0, totalWT = 0.0;
+
+        <span class="kw">while</span> (completedCount &lt; n)
+        {
+            <span class="kw">int</span> shortestIdx = -1;
+            <span class="kw">int</span> minRT = Integer.MAX_VALUE;
+
+            <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++)
+            {
+                <span class="kw">if</span> (at[i] &lt;= currentTime &amp;&amp; rt[i] &gt; 0)
+                {
+                    <span class="kw">if</span> (rt[i] &lt; minRT) { minRT = rt[i]; shortestIdx = i; }
+                    <span class="kw">else if</span> (rt[i] == minRT &amp;&amp; at[i] &lt; at[shortestIdx]) shortestIdx = i;
+                }
+            }
+
+            <span class="kw">if</span> (shortestIdx == -1) { currentTime++; } <span class="cm">// idle</span>
+            <span class="kw">else</span>
+            {
+                rt[shortestIdx]--; <span class="cm">// execute for 1ms</span>
+                currentTime++;
+
+                <span class="kw">if</span> (rt[shortestIdx] == 0) <span class="cm">// process just finished</span>
+                {
+                    ct[shortestIdx]  = currentTime;
+                    tat[shortestIdx] = ct[shortestIdx] - at[shortestIdx];
+                    wt[shortestIdx]  = tat[shortestIdx] - bt[shortestIdx];
+                    totalTAT += tat[shortestIdx]; totalWT += wt[shortestIdx];
+                    completedCount++;
+                }
+            }
+        }
+
+        System.out.println(<span class="st">"\nPID\tArrival\tBurst\tCompletion\tTurnaround\tWaiting"</span>);
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++)
+            System.out.println(<span class="st">"P"</span>+pid[i]+<span class="st">"\t"</span>+at[i]+<span class="st">"\t"</span>+bt[i]+<span class="st">"\t"</span>+ct[i]+<span class="st">"\t\t"</span>+tat[i]+<span class="st">"\t\t"</span>+wt[i]);
+        System.out.printf(<span class="st">"\nAverage TAT: %.2f | Average WT: %.2f\n"</span>, totalTAT/n, totalWT/n);
+        sc.close();
+    }
+}
+</pre>
+    </div>
+  </div>
+
+  <!-- ====== P9: PRODUCER CONSUMER ====== -->
+  <div id="p9" class="q-card">
+    <div class="q-title"><span class="q-num">09</span>Producer-Consumer Problem</div>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this,'p9-desc')">Description</div>
+      <div class="tab" onclick="switchTab(this,'p9-code')">Java Code</div>
+    </div>
+
+    <div id="p9-desc" class="tab-content active">
+      <span class="mark-badge">DESCRIPTION</span>
+      <h3 class="ans-head">What is the Producer-Consumer Problem?</h3>
+      <p>The <strong>Producer-Consumer problem</strong> (also called the Bounded Buffer problem) is a classic <strong>process synchronization</strong> problem. A <strong>Producer</strong> thread continuously generates items and puts them in a shared, fixed-size buffer. A <strong>Consumer</strong> thread removes items from the buffer for processing. The challenge is to prevent race conditions and ensure:</p>
+      <ul>
+        <li>The producer doesn't add to a <strong>full buffer</strong></li>
+        <li>The consumer doesn't remove from an <strong>empty buffer</strong></li>
+        <li>Only one thread accesses the buffer at a time (<strong>mutual exclusion</strong>)</li>
+      </ul>
+
+      <h3 class="ans-head">Semaphores Used</h3>
+      <table>
+        <tr><th>Semaphore</th><th>Initial Value</th><th>Purpose</th></tr>
+        <tr><td><code>mutex</code></td><td>1</td><td>Mutual exclusion — only 1 thread in critical section at a time</td></tr>
+        <tr><td><code>empty</code></td><td>N (buffer size)</td><td>Counts empty slots; producer waits when 0</td></tr>
+        <tr><td><code>full</code></td><td>0</td><td>Counts filled slots; consumer waits when 0</td></tr>
+      </table>
+
+      <h3 class="ans-head">Producer Logic</h3>
+      <div class="algo-box">
+        <code>empty.acquire()</code> → wait for empty slot<br>
+        <code>mutex.acquire()</code> → lock buffer<br>
+        → add item<br>
+        <code>mutex.release()</code> → unlock buffer<br>
+        <code>full.release()</code> → signal: one more item available
+      </div>
+
+      <h3 class="ans-head">Consumer Logic</h3>
+      <div class="algo-box">
+        <code>full.acquire()</code> → wait for an item to consume<br>
+        <code>mutex.acquire()</code> → lock buffer<br>
+        → remove item<br>
+        <code>mutex.release()</code> → unlock buffer<br>
+        <code>empty.release()</code> → signal: one more slot freed
+      </div>
+
+      <div class="tip">💡 This program uses Java's <code>java.util.concurrent.Semaphore</code> class. <code>acquire()</code> = wait (P operation). <code>release()</code> = signal (V operation).</div>
+    </div>
+
+    <div id="p9-code" class="tab-content">
+      <span class="mark-badge">JAVA CODE</span>
+<pre>
+<span class="kw">import</span> java.util.concurrent.Semaphore;
+
+<span class="kw">class</span> <span class="cl">ProducerConsumer</span>
+{
+    <span class="cm">// Semaphores</span>
+    <span class="kw">static</span> Semaphore mutex = <span class="kw">new</span> Semaphore(1); <span class="cm">// Locks the buffer during use</span>
+    <span class="kw">static</span> Semaphore empty = <span class="kw">new</span> Semaphore(5); <span class="cm">// Buffer has 5 empty slots initially</span>
+    <span class="kw">static</span> Semaphore full  = <span class="kw">new</span> Semaphore(0); <span class="cm">// Buffer has 0 full slots initially</span>
+
+    <span class="kw">static int</span> itemCounter = 0;
+
+    <span class="kw">static class</span> <span class="cl">Producer</span> <span class="kw">extends</span> Thread
+    {
+        <span class="kw">public void</span> run()
+        {
+            <span class="kw">try</span> {
+                <span class="kw">for</span> (<span class="kw">int</span> i = 1; i &lt;= 3; i++)
+                {
+                    empty.acquire(); <span class="cm">// Decrease empty slots</span>
+                    mutex.acquire(); <span class="cm">// Lock buffer</span>
+
+                    itemCounter++;
+                    System.out.println(<span class="st">"Producer produced Item: "</span> + itemCounter);
+
+                    mutex.release(); <span class="cm">// Unlock buffer</span>
+                    full.release();  <span class="cm">// Increase full slots</span>
+
+                    Thread.sleep(1000);
+                }
+            } <span class="kw">catch</span> (Exception e) { }
+        }
+    }
+
+    <span class="kw">static class</span> <span class="cl">Consumer</span> <span class="kw">extends</span> Thread
+    {
+        <span class="kw">public void</span> run()
+        {
+            <span class="kw">try</span> {
+                <span class="kw">for</span> (<span class="kw">int</span> i = 1; i &lt;= 3; i++)
+                {
+                    full.acquire();  <span class="cm">// Wait for an item</span>
+                    mutex.acquire(); <span class="cm">// Lock buffer</span>
+
+                    System.out.println(<span class="st">"Consumer consumed Item: "</span> + itemCounter);
+                    itemCounter--;
+
+                    mutex.release(); <span class="cm">// Unlock buffer</span>
+                    empty.release(); <span class="cm">// Increase empty slots</span>
+
+                    Thread.sleep(1500);
+                }
+            } <span class="kw">catch</span> (Exception e) { }
+        }
+    }
+
+    <span class="kw">public static void</span> <span class="nm">main</span>(String[] args)
+    {
+        System.out.println(<span class="st">"=== Producer Consumer Simulation ==="</span>);
+        <span class="kw">new</span> Producer().start();
+        <span class="kw">new</span> Consumer().start();
+    }
+}
+</pre>
+    </div>
+  </div>
+
+  <!-- ====== P10: DINING PHILOSOPHERS ====== -->
+  <div id="p10" class="q-card">
+    <div class="q-title"><span class="q-num">10</span>Dining Philosophers Problem</div>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this,'p10-desc')">Description</div>
+      <div class="tab" onclick="switchTab(this,'p10-code')">Java Code</div>
+    </div>
+
+    <div id="p10-desc" class="tab-content active">
+      <span class="mark-badge">DESCRIPTION</span>
+      <h3 class="ans-head">What is the Dining Philosophers Problem?</h3>
+      <p>Proposed by <strong>Edsger Dijkstra</strong>, this is a classic OS synchronization problem. 5 philosophers sit at a round table. Between each pair of adjacent philosophers lies one fork (5 forks total). A philosopher alternates between <strong>thinking</strong> and <strong>eating</strong>. To eat, they need <strong>both the left and right fork</strong>. They must pick up forks one at a time.</p>
+
+      <h3 class="ans-head">The Problem It Illustrates</h3>
+      <ul>
+        <li><strong>Deadlock Risk:</strong> If all 5 philosophers pick up their left fork simultaneously, no one can pick up their right fork → all are stuck forever.</li>
+        <li><strong>Starvation Risk:</strong> A philosopher may never get both forks if neighbours are always eating.</li>
+        <li><strong>Race Condition:</strong> Without synchronization, two philosophers could try to grab the same fork simultaneously.</li>
+      </ul>
+
+      <h3 class="ans-head">Semaphore Solution (Used Here)</h3>
+      <p>Each fork is represented as a <strong>Semaphore initialized to 1</strong>. A philosopher acquires (P) their left fork, then their right fork. After eating, they release (V) both. Philosopher <em>i</em> uses fork <em>i</em> (left) and fork <em>(i+1) % 5</em> (right).</p>
+      <div class="algo-box">
+        <strong>Note:</strong> This basic semaphore solution <em>can</em> deadlock if all 5 philosophers pick up their left fork at the same time. Solutions include: allowing only 4 philosophers at a time, making philosophers pick up both forks atomically, or using an asymmetric strategy (odd picks left first, even picks right first).
+      </div>
+
+      <h3 class="ans-head">Philosophers &amp; Forks Mapping</h3>
+      <table>
+        <tr><th>Philosopher</th><th>Left Fork (acquires first)</th><th>Right Fork (acquires second)</th></tr>
+        <tr><td>P0</td><td>fork[0]</td><td>fork[1]</td></tr>
+        <tr><td>P1</td><td>fork[1]</td><td>fork[2]</td></tr>
+        <tr><td>P2</td><td>fork[2]</td><td>fork[3]</td></tr>
+        <tr><td>P3</td><td>fork[3]</td><td>fork[4]</td></tr>
+        <tr><td>P4</td><td>fork[4]</td><td>fork[0] (wraps with %5)</td></tr>
+      </table>
+      <div class="tip">💡 This problem is a model for any situation where <strong>n processes need n shared resources</strong>, and each process needs 2 resources simultaneously. It beautifully demonstrates deadlock and starvation scenarios.</div>
+    </div>
+
+    <div id="p10-code" class="tab-content">
+      <span class="mark-badge">JAVA CODE</span>
+<pre>
+<span class="kw">import</span> java.util.concurrent.Semaphore;
+
+<span class="kw">class</span> <span class="cl">DiningPhilosophers</span>
+{
+    <span class="kw">static</span> Semaphore[] forks = <span class="kw">new</span> Semaphore[5];
+
+    <span class="kw">static class</span> <span class="cl">Philosopher</span> <span class="kw">extends</span> Thread
+    {
+        <span class="kw">int</span> id;
+        <span class="kw">public</span> Philosopher(<span class="kw">int</span> id) { <span class="kw">this</span>.id = id; }
+
+        <span class="kw">public void</span> run()
+        {
+            <span class="kw">try</span> {
+                System.out.println(<span class="st">"Philosopher "</span> + id + <span class="st">" is thinking..."</span>);
+
+                forks[id].acquire();              <span class="cm">// Pick up LEFT fork</span>
+                System.out.println(<span class="st">"Philosopher "</span> + id + <span class="st">" picked up left fork."</span>);
+
+                forks[(id + 1) % 5].acquire();    <span class="cm">// Pick up RIGHT fork</span>
+                System.out.println(<span class="st">"Philosopher "</span> + id + <span class="st">" picked up right fork and is EATING."</span>);
+
+                Thread.sleep(2000); <span class="cm">// Eating takes 2 seconds</span>
+
+                forks[id].release();              <span class="cm">// Put down LEFT fork</span>
+                forks[(id + 1) % 5].release();    <span class="cm">// Put down RIGHT fork</span>
+                System.out.println(<span class="st">"Philosopher "</span> + id + <span class="st">" finished eating and put down forks."</span>);
+
+            } <span class="kw">catch</span> (Exception e) { }
+        }
+    }
+
+    <span class="kw">public static void</span> <span class="nm">main</span>(String[] args)
+    {
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; 5; i++)
+            forks[i] = <span class="kw">new</span> Semaphore(1); <span class="cm">// Each fork available initially</span>
+
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; 5; i++)
+            <span class="kw">new</span> Philosopher(i).start();  <span class="cm">// Start 5 philosopher threads</span>
+    }
+}
+</pre>
+    </div>
+  </div>
+
+</div><!-- end .section -->
+
+<!-- ===== VIVA QUESTIONS ===== -->
+<div id="viva" class="viva-section">
+  <div class="module-header">🎓 Viva Questions &amp; Answers — OS Lab</div>
+  <div style="height: 12px;"></div>
+
+  <!-- Category 1: CPU Scheduling -->
+  <div class="viva-category">
+    <div class="viva-cat-header" onclick="toggleCat(this)">
+      ⚙️ CPU Scheduling
+      <span>▼</span>
+    </div>
+    <div class="viva-cat-body">
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q1. What is CPU Scheduling? <span>+</span></div>
+        <div class="viva-ans">CPU Scheduling is the process by which the OS decides which process in the ready queue gets the CPU next. Its goal is to maximise CPU utilisation, throughput, and minimise waiting time and turnaround time.</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q2. What is the difference between preemptive and non-preemptive scheduling? <span>+</span></div>
+        <div class="viva-ans"><strong>Non-preemptive:</strong> Once a process is given the CPU, it runs to completion or until it voluntarily releases the CPU (FCFS, SJF). <strong>Preemptive:</strong> The OS can forcibly take the CPU away from a running process and give it to another (SRTF, Round Robin).</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q3. Define: Arrival Time, Burst Time, Completion Time, Turnaround Time, Waiting Time. <span>+</span></div>
+        <div class="viva-ans">
+          <strong>Arrival Time (AT):</strong> When a process enters the ready queue.<br>
+          <strong>Burst Time (BT):</strong> Total CPU time a process needs to execute.<br>
+          <strong>Completion Time (CT):</strong> When a process finishes execution.<br>
+          <strong>Turnaround Time (TAT):</strong> Total time from arrival to completion. TAT = CT − AT.<br>
+          <strong>Waiting Time (WT):</strong> Time spent waiting in the ready queue. WT = TAT − BT.
+        </div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q4. What is the Convoy Effect in FCFS? <span>+</span></div>
+        <div class="viva-ans">The Convoy Effect occurs when a long CPU-bound process holds up many shorter processes behind it in the ready queue. All shorter processes must wait for the long one to finish, resulting in high average waiting time. It's the main drawback of FCFS.</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q5. What is starvation? Which algorithms can cause it? <span>+</span></div>
+        <div class="viva-ans"><strong>Starvation</strong> is a condition where a process waits indefinitely because other processes keep getting priority over it. SJF and SRTF can cause starvation — if short jobs keep arriving, long jobs may never get CPU time. Solution: <strong>Aging</strong> — gradually increasing the priority of waiting processes.</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q6. What is a Time Quantum in Round Robin? What happens if it's too small or too large? <span>+</span></div>
+        <div class="viva-ans">Time Quantum (TQ) is the fixed time slice each process gets per turn. If TQ is too small → excessive context switching overhead, system slows down. If TQ is too large → Round Robin behaves like FCFS. Optimal TQ is typically chosen such that 80% of CPU bursts are shorter than it.</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q7. Which scheduling algorithm gives the minimum average waiting time? <span>+</span></div>
+        <div class="viva-ans"><strong>SRTF (Shortest Remaining Time First)</strong> is provably optimal — it gives the minimum average waiting time among all scheduling algorithms. Among non-preemptive algorithms, <strong>SJF</strong> gives minimum average waiting time.</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q8. What is context switching? <span>+</span></div>
+        <div class="viva-ans">Context switching is the process of saving the state (registers, program counter, memory maps) of a currently running process and loading the saved state of the next process to be run. It is pure overhead — no useful work is done during a context switch. Preemptive algorithms have higher context switching frequency.</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q9. What is throughput in CPU scheduling? <span>+</span></div>
+        <div class="viva-ans">Throughput is the number of processes completed per unit time. Higher throughput means the CPU is being utilized efficiently to complete more work. SJF tends to have higher throughput than FCFS.</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q10. What is the difference between SJF and SRTF? <span>+</span></div>
+        <div class="viva-ans">SJF is <strong>non-preemptive</strong> — it selects the shortest job at the time a new scheduling decision is needed and runs it to completion. SRTF is <strong>preemptive</strong> — at every millisecond, it checks all arrived processes and runs the one with the shortest remaining time, potentially preempting the current process.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category 2: Memory Management -->
+  <div class="viva-category">
+    <div class="viva-cat-header" onclick="toggleCat(this)">
+      🧠 Memory Management &amp; Allocation
+      <span>▼</span>
+    </div>
+    <div class="viva-cat-body">
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q11. What is memory allocation? What are the types? <span>+</span></div>
+        <div class="viva-ans">Memory allocation is the process of assigning memory blocks to processes. Types: <strong>Contiguous Allocation</strong> (each process occupies a single contiguous block — First/Best/Worst Fit) and <strong>Non-contiguous Allocation</strong> (process can be split across non-adjacent blocks — paging, segmentation).</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q12. What is the difference between internal and external fragmentation? <span>+</span></div>
+        <div class="viva-ans">
+          <strong>Internal Fragmentation:</strong> The allocated block is larger than the process needs. The unused space inside the allocated block is wasted. Occurs in fixed-partition allocation.<br>
+          <strong>External Fragmentation:</strong> Enough total free memory exists, but it's scattered in small, non-contiguous chunks. No single hole is large enough for the waiting process. Occurs in variable-partition (First/Best/Worst Fit) allocation.
+        </div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q13. Compare First Fit, Best Fit, and Worst Fit. <span>+</span></div>
+        <div class="viva-ans">
+          <strong>First Fit:</strong> Allocates the first block big enough. Fastest, moderate fragmentation.<br>
+          <strong>Best Fit:</strong> Allocates the smallest block that fits. Minimises wasted space per allocation but leaves tiny holes → more fragmentation in long run.<br>
+          <strong>Worst Fit:</strong> Allocates the largest available block. Leaves the biggest leftover hole which may be reused, but exhausts large blocks quickly.
+        </div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q14. What is compaction? When is it used? <span>+</span></div>
+        <div class="viva-ans">Compaction is a technique to reduce external fragmentation by shuffling memory contents to consolidate all free memory into one large contiguous block. It requires dynamic relocation and is expensive in terms of time and CPU overhead. Used when external fragmentation is causing allocation failures.</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q15. What is paging? How does it solve fragmentation? <span>+</span></div>
+        <div class="viva-ans">Paging divides physical memory into fixed-size frames and logical memory into pages of the same size. A page table maps logical pages to physical frames. Since any free frame can hold any page, there is <strong>no external fragmentation</strong>. Internal fragmentation can still occur in the last page of a process (partial page).</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q16. What is virtual memory? <span>+</span></div>
+        <div class="viva-ans">Virtual memory is a memory management technique that allows execution of processes that are not completely in physical memory. It creates an illusion of a very large address space by using disk storage as an extension of RAM. The OS uses <strong>demand paging</strong> — pages are loaded into RAM only when needed, and evicted when RAM is full.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category 3: Process Synchronization -->
+  <div class="viva-category">
+    <div class="viva-cat-header" onclick="toggleCat(this)">
+      🔐 Process Synchronization &amp; Semaphores
+      <span>▼</span>
+    </div>
+    <div class="viva-cat-body">
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q17. What is a critical section? <span>+</span></div>
+        <div class="viva-ans">A critical section is a segment of code where a process accesses shared resources (shared variables, files, I/O devices). Only one process should be in its critical section at a time. A good solution to the critical section problem must satisfy: <strong>Mutual Exclusion, Progress,</strong> and <strong>Bounded Waiting</strong>.</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q18. What is a semaphore? Explain P and V operations. <span>+</span></div>
+        <div class="viva-ans">A <strong>semaphore</strong> is an integer variable used for process synchronization. It is accessed only through two atomic operations:<br><strong>P (wait / acquire):</strong> Decrements the semaphore. If value becomes negative, the process blocks.<br><strong>V (signal / release):</strong> Increments the semaphore. If any process is blocked, it wakes one up.<br>In Java: <code>sem.acquire()</code> = P, <code>sem.release()</code> = V.</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q19. What is the difference between binary and counting semaphores? <span>+</span></div>
+        <div class="viva-ans"><strong>Binary Semaphore (Mutex):</strong> Can only be 0 or 1. Used for mutual exclusion — only one process can enter the critical section. (Like a lock.)<br><strong>Counting Semaphore:</strong> Can take any non-negative integer value. Used to control access to a pool of resources (e.g., <code>empty</code> and <code>full</code> in Producer-Consumer with a buffer of size N).</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q20. What is mutual exclusion? <span>+</span></div>
+        <div class="viva-ans">Mutual exclusion is the requirement that when one process is executing in its critical section, no other process can be in its critical section simultaneously. It prevents race conditions on shared data. Implemented using semaphores, mutexes, or monitors.</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q21. What is a race condition? <span>+</span></div>
+        <div class="viva-ans">A race condition occurs when the outcome of concurrent processes depends on the relative order of their execution (i.e., who "wins the race" to execute first). For example, if two threads simultaneously do <code>counter++</code>, the final value may be incorrect because the increment is not atomic (read, modify, write are 3 separate steps).</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q22. Explain the Producer-Consumer problem and its solution. <span>+</span></div>
+        <div class="viva-ans">A Producer generates items and puts them in a shared bounded buffer; a Consumer removes them. Problems: Producer must not add to full buffer; Consumer must not remove from empty buffer; both cannot access buffer simultaneously.<br>Solution: 3 semaphores — <code>mutex(1)</code> for mutual exclusion, <code>empty(N)</code> counting free slots (Producer waits here), <code>full(0)</code> counting filled slots (Consumer waits here).</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q23. What is the Dining Philosophers problem? Can it deadlock? <span>+</span></div>
+        <div class="viva-ans">5 philosophers need 2 forks each to eat, but only 5 forks exist (one between each pair). The basic semaphore solution <em>can</em> deadlock: if all 5 simultaneously pick up their left fork, none can pick up their right → circular wait → deadlock.<br>Solutions: Allow only 4 philosophers to sit; use an asymmetric strategy; require both forks to be picked up atomically.</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q24. What is concurrency? <span>+</span></div>
+        <div class="viva-ans">Concurrency is the ability of a system to handle multiple processes or threads that are in progress simultaneously, either by interleaving on a single processor or truly running in parallel on multiple processors. Concurrency introduces challenges like race conditions, deadlock, and starvation, which are addressed using synchronization mechanisms.</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q25. What is a monitor? How is it different from a semaphore? <span>+</span></div>
+        <div class="viva-ans">A <strong>monitor</strong> is a high-level synchronization construct that groups shared variables, procedures, and synchronization code into a single module. Only one process can be active inside a monitor at a time (mutual exclusion is automatic). Unlike semaphores where the programmer must manually call P/V correctly, monitors provide a structured, safer way to achieve synchronization.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category 4: Deadlock -->
+  <div class="viva-category">
+    <div class="viva-cat-header" onclick="toggleCat(this)">
+      💀 Deadlock
+      <span>▼</span>
+    </div>
+    <div class="viva-cat-body">
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q26. What is a deadlock? <span>+</span></div>
+        <div class="viva-ans">A <strong>deadlock</strong> is a situation where a set of processes are blocked, each waiting for a resource held by another process in the set, forming a circular dependency. None of them can proceed, and they are stuck indefinitely. It is one of the most critical OS problems.</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q27. What are the four necessary conditions for deadlock (Coffman's conditions)? <span>+</span></div>
+        <div class="viva-ans">
+          All four must hold simultaneously for deadlock to occur:<br>
+          1. <strong>Mutual Exclusion:</strong> At least one resource must be held in a non-shareable mode.<br>
+          2. <strong>Hold and Wait:</strong> A process holds at least one resource and is waiting to acquire more.<br>
+          3. <strong>No Preemption:</strong> Resources cannot be forcibly taken from a process; it must release them voluntarily.<br>
+          4. <strong>Circular Wait:</strong> A circular chain of processes exists where each holds a resource needed by the next.
+        </div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q28. What is the difference between deadlock prevention, avoidance, and detection? <span>+</span></div>
+        <div class="viva-ans">
+          <strong>Prevention:</strong> Eliminate at least one of the 4 Coffman conditions so deadlock can never occur (e.g., require all resources upfront to prevent Hold-and-Wait).<br>
+          <strong>Avoidance:</strong> Allow dynamic allocation but use algorithms (like <strong>Banker's Algorithm</strong>) to ensure the system never enters an unsafe state.<br>
+          <strong>Detection &amp; Recovery:</strong> Allow deadlock to occur, then detect it (using Resource Allocation Graph or Wait-for Graph) and recover by killing processes or preempting resources.
+        </div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q29. What is the Banker's Algorithm? <span>+</span></div>
+        <div class="viva-ans">The Banker's Algorithm (by Dijkstra) is a deadlock avoidance algorithm. Before granting a resource request, it simulates allocation and checks if the system remains in a <strong>safe state</strong> (i.e., there exists a sequence in which all processes can complete using available resources). If the resulting state is unsafe, the request is denied.</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q30. What is a safe state vs unsafe state? <span>+</span></div>
+        <div class="viva-ans">A <strong>safe state</strong> is one where there exists a "safe sequence" — an ordering of all processes such that each process can get the resources it needs from currently available resources plus resources held by processes that finish before it. An <strong>unsafe state</strong> does not guarantee this. Not all unsafe states lead to deadlock, but deadlock can only occur from an unsafe state.</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q31. What is a Resource Allocation Graph (RAG)? <span>+</span></div>
+        <div class="viva-ans">A RAG is a directed graph used to represent the state of resource allocation. Nodes are processes (circles) and resources (rectangles). A <strong>request edge</strong> goes from process to resource (process wants it). An <strong>assignment edge</strong> goes from resource to process (resource is held by it). A cycle in the RAG indicates deadlock (in single-instance systems) or possible deadlock (in multi-instance systems).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category 5: Disk Scheduling -->
+  <div class="viva-category">
+    <div class="viva-cat-header" onclick="toggleCat(this)">
+      💾 Disk Scheduling
+      <span>▼</span>
+    </div>
+    <div class="viva-cat-body">
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q32. What is disk scheduling? Why is it needed? <span>+</span></div>
+        <div class="viva-ans">Disk scheduling is the method used by the OS to decide the order in which disk I/O requests are processed. Since disk access involves mechanical movement (arm movement to the correct track), minimising total seek distance reduces access time and improves throughput.</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q33. What is seek time, rotational latency, and transfer time? <span>+</span></div>
+        <div class="viva-ans">
+          <strong>Seek Time:</strong> Time to move the disk arm to the correct track.<br>
+          <strong>Rotational Latency:</strong> Time for the disk to rotate until the desired sector is under the read/write head.<br>
+          <strong>Transfer Time:</strong> Time to actually transfer data from the disk to memory.<br>
+          Total disk access time = Seek + Rotational Latency + Transfer Time. Seek time dominates and is what disk scheduling algorithms try to minimise.
+        </div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q34. What are the common disk scheduling algorithms? <span>+</span></div>
+        <div class="viva-ans">
+          <strong>FCFS:</strong> Serve in order of arrival. Fair but inefficient.<br>
+          <strong>SSTF (Shortest Seek Time First):</strong> Serve the request closest to current head. Reduces seek time but can cause starvation.<br>
+          <strong>SCAN (Elevator):</strong> Head moves in one direction, serves all requests, then reverses.<br>
+          <strong>C-SCAN (Circular SCAN):</strong> Head moves in one direction only, jumps back to start when it reaches the end.<br>
+          <strong>LOOK / C-LOOK:</strong> Like SCAN/C-SCAN but reverses/jumps at the last request, not at disk boundary.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category 6: OS Fundamentals -->
+  <div class="viva-category">
+    <div class="viva-cat-header" onclick="toggleCat(this)">
+      🖥️ OS Fundamentals
+      <span>▼</span>
+    </div>
+    <div class="viva-cat-body">
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q35. What is an Operating System? What are its functions? <span>+</span></div>
+        <div class="viva-ans">An Operating System (OS) is system software that acts as an interface between hardware and users. Its main functions: Process Management, Memory Management, File System Management, I/O Device Management, Security &amp; Access Control, and providing a User Interface (CLI/GUI).</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q36. What is a process? How is it different from a program? <span>+</span></div>
+        <div class="viva-ans">A <strong>program</strong> is a passive, static set of instructions stored on disk. A <strong>process</strong> is an active instance of a program in execution — it has its own memory space, registers, program counter, and system resources. One program can have multiple processes running simultaneously.</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q37. What are the different states of a process? <span>+</span></div>
+        <div class="viva-ans">The five-state model: <strong>New</strong> (being created), <strong>Ready</strong> (waiting in ready queue for CPU), <strong>Running</strong> (currently using CPU), <strong>Waiting/Blocked</strong> (waiting for I/O or event), <strong>Terminated</strong> (finished execution). Transitions: Ready → Running (scheduler dispatch), Running → Waiting (I/O request), Waiting → Ready (I/O complete), Running → Ready (preemption).</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q38. What is a thread? How is it different from a process? <span>+</span></div>
+        <div class="viva-ans">A <strong>thread</strong> is the smallest unit of CPU execution within a process. A process can have multiple threads that share the same memory space, file handles, and code, but each has its own stack and registers. Threads are lighter than processes — creating/switching threads has lower overhead than processes.</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q39. What is the PCB (Process Control Block)? <span>+</span></div>
+        <div class="viva-ans">The PCB is a data structure maintained by the OS for every process. It stores all information needed to manage and resume the process: Process ID (PID), process state, program counter, CPU registers, memory limits (base/limit registers), I/O status, and scheduling information. When context switching, the OS saves/restores the PCB.</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q40. What is the difference between long-term, medium-term, and short-term schedulers? <span>+</span></div>
+        <div class="viva-ans">
+          <strong>Long-term (Job Scheduler):</strong> Decides which processes to admit from job pool into ready queue. Controls degree of multiprogramming.<br>
+          <strong>Short-term (CPU Scheduler):</strong> Decides which ready process gets the CPU next. Runs very frequently (milliseconds).<br>
+          <strong>Medium-term Scheduler:</strong> Handles swapping — removes processes from memory (swap out) to reduce degree of multiprogramming and swaps them back in later.
+        </div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q41. What is thrashing? <span>+</span></div>
+        <div class="viva-ans">Thrashing occurs when the OS spends more time swapping pages in and out of memory (page faults) than executing actual processes. It happens when a process doesn't have enough frames allocated to hold its working set, causing frequent page faults. Solution: use the <strong>Working Set Model</strong> to allocate enough frames per process.</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q42. What is a page fault? <span>+</span></div>
+        <div class="viva-ans">A page fault occurs when a process tries to access a page that is mapped in its virtual address space but is not currently in physical memory (RAM). The OS handles it by finding the page on disk, loading it into a free frame, updating the page table, and resuming the process. Frequent page faults degrade performance.</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q43. What is the difference between a kernel and a shell? <span>+</span></div>
+        <div class="viva-ans">The <strong>kernel</strong> is the core of the OS that directly interacts with hardware. It manages processes, memory, device drivers, and system calls. It runs in privileged (kernel) mode. The <strong>shell</strong> is the user interface to the OS — a command interpreter that takes user commands and translates them into system calls. Examples: bash, zsh (Linux), cmd.exe, PowerShell (Windows).</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q44. What are system calls? Give examples. <span>+</span></div>
+        <div class="viva-ans">System calls are the interface between user-level programs and the OS kernel. They allow processes to request OS services. Examples: <code>fork()</code> (create a process), <code>exec()</code> (load a new program), <code>wait()</code> (wait for child), <code>open()</code>/<code>read()</code>/<code>write()</code> (file I/O), <code>malloc()</code>/<code>free()</code> (memory management), <code>exit()</code> (terminate process).</div>
+      </div>
+      <div class="viva-q">
+        <div class="viva-q-text" onclick="toggleAns(this)">Q45. What is IPC (Inter-Process Communication)? <span>+</span></div>
+        <div class="viva-ans">IPC is a mechanism that allows processes to communicate and share data with each other. Methods: <strong>Shared Memory</strong> (processes share a region of memory — fast but needs synchronization), <strong>Message Passing</strong> (processes exchange messages via send/receive — no shared memory needed, safer but slower), <strong>Pipes, Sockets, Signals, and Semaphores</strong> are also IPC mechanisms.</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end viva-section -->
+
+<footer>Study hard, Ayush! Remember: understand the logic, not just the code — viva questions are always conceptual. — OS Lab Study Guide</footer>
+
+<script>
+function switchTab(tabEl, contentId) {
+  const card = tabEl.closest('.q-card');
+  card.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  card.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  tabEl.classList.add('active');
+  document.getElementById(contentId).classList.add('active');
+}
+
+function toggleCat(headerEl) {
+  const body = headerEl.nextElementSibling;
+  const arrow = headerEl.querySelector('span');
+  if (body.style.display === 'none' || body.style.display === '') {
+    body.style.display = 'block';
+    arrow.textContent = '▲';
+  } else {
+    body.style.display = 'none';
+    arrow.textContent = '▼';
+  }
+}
+
+function toggleAns(qTextEl) {
+  const ans = qTextEl.nextElementSibling;
+  const btn = qTextEl.querySelector('span');
+  ans.classList.toggle('open');
+  btn.textContent = ans.classList.contains('open') ? '−' : '+';
+}
+
+// Open all viva categories by default
+document.querySelectorAll('.viva-cat-body').forEach(b => b.style.display = 'block');
+document.querySelectorAll('.viva-cat-header span').forEach(s => s.textContent = '▲');
+</script>
+</body>
+</html>
